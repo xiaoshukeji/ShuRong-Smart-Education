@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>树融智慧教育</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 背景装饰层 -->
+  <div class="bg-orb orb-a" aria-hidden="true"></div>
+  <div class="bg-orb orb-b" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- 顶部总览：标题 + 当前时间 -->
+    <header class="topbar reveal">
+      <div class="title-block">
+        <p class="eyebrow">ShuRong Smart Education</p>
+        <h1 class="main-title">树融智慧教育平台</h1>
+      </div>
+      <div class="clock-panel">
+        <span class="clock-label">当前时间</span>
+        <span id="clockTime" class="clock-time">--:--:--</span>
+        <span id="clockDate" class="clock-date">--</span>
+      </div>
+    </header>
+
+    <!-- 单页核心功能区 -->
+    <section class="preview-grid">
+      <!-- 点名模块 -->
+      <article class="card picker-card reveal">
+        <div class="card-head">
+          <h2>随机点人</h2>
+          <span class="badge" id="pickerRoundBadge">本轮进行中</span>
+        </div>
+
+        <div class="picker-name" id="pickedName">准备抽取</div>
+
+        <div class="picker-stats">
+          <div class="stat-chip">
+            <span class="label">总人数</span>
+            <strong id="totalCount">0</strong>
+          </div>
+          <div class="stat-chip">
+            <span class="label">本轮剩余</span>
+            <strong id="remainingCount">0</strong>
+          </div>
+        </div>
+
+        <p class="hint" id="pickerHint">先加载名单，然后点击随机点人。</p>
+
+        <div class="button-row">
+          <button id="pickBtn" class="btn btn-primary">随机点人</button>
+          <button id="resetRoundBtn" class="btn btn-secondary">重置本轮</button>
+          <button id="reloadNamesBtn" class="btn btn-tertiary">重新加载名单</button>
+        </div>
+      </article>
+
+      <!-- 课程计时模块 -->
+      <article class="card timer-card reveal">
+        <div class="card-head">
+          <h2>课程时钟计时器</h2>
+          <span class="badge" id="timerStateBadge">待机</span>
+        </div>
+
+        <div class="timer-layout">
+          <div class="timer-visual">
+            <svg class="timer-ring" viewBox="0 0 280 280" aria-hidden="true">
+              <circle class="ring-bg" cx="140" cy="140" r="118"></circle>
+              <circle class="ring-progress" id="timerRing" cx="140" cy="140" r="118"></circle>
+            </svg>
+            <div class="timer-center">
+              <div id="timerText" class="timer-text">45:00</div>
+              <div id="timerStatus" class="timer-status">等待开始</div>
+            </div>
+          </div>
+
+          <div class="timer-side">
+            <div class="timer-panel">
+              <p class="timer-panel-title">常用时长</p>
+              <div class="preset-row">
+                <button class="btn btn-pill" data-minutes="5">5 分钟</button>
+                <button class="btn btn-pill" data-minutes="10">10 分钟</button>
+                <button class="btn btn-pill" data-minutes="15">15 分钟</button>
+                <button class="btn btn-pill" data-minutes="20">20 分钟</button>
+              </div>
+            </div>
+
+            <div class="timer-panel">
+              <p class="timer-panel-title">自定义分钟</p>
+              <div class="custom-row">
+                <input id="customMinutes" type="number" min="1" max="240" value="45" />
+                <button id="applyCustomBtn" class="btn btn-secondary">应用</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timer-actions">
+          <button id="startTimerBtn" class="btn btn-primary action-btn">开始</button>
+          <button id="pauseTimerBtn" class="btn btn-secondary action-btn">暂停</button>
+          <button id="resumeTimerBtn" class="btn btn-secondary action-btn">继续</button>
+          <button id="resetTimerBtn" class="btn btn-tertiary action-btn">重置</button>
+        </div>
+
+        <div class="timer-meta-grid">
+          <div class="meta-card">
+            <span class="meta-label">已用 / 总时长</span>
+            <strong id="timerProgressText">00:00 / 45:00</strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- 天气模块（自动定位） -->
+      <article class="card weather-card reveal">
+        <div class="card-head">
+          <h2>天气显示</h2>
+          <span class="badge" id="weatherPublicId">凭据ID: -</span>
+        </div>
+
+        <div class="weather-toolbar">
+          <span class="weather-tip">自动定位当前位置</span>
+          <button id="refreshWeatherBtn" class="btn btn-primary">刷新天气</button>
+        </div>
+
+        <div class="weather-main">
+          <div class="weather-emoji" id="weatherEmoji">⛅</div>
+          <div>
+            <div class="weather-condition" id="weatherCondition">等待获取天气</div>
+            <div class="weather-location" id="weatherLocation">--</div>
+          </div>
+        </div>
+
+        <div class="weather-grid">
+          <div class="weather-item"><span>温度</span><strong id="weatherTemp">-</strong></div>
+          <div class="weather-item"><span>体感</span><strong id="weatherFeels">-</strong></div>
+          <div class="weather-item"><span>湿度</span><strong id="weatherHumidity">-</strong></div>
+          <div class="weather-item"><span>风向风力</span><strong id="weatherWind">-</strong></div>
+          <div class="weather-item"><span>降水</span><strong id="weatherPrecip">-</strong></div>
+          <div class="weather-item"><span>气压</span><strong id="weatherPressure">-</strong></div>
+        </div>
+
+        <p class="hint" id="weatherUpdateText">更新时间：--</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- 全局轻提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
